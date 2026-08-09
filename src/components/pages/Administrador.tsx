@@ -1,7 +1,8 @@
+
 import ItemTabla from "../services/ItemTabla";
 
-
 const Administrador = () => {
+
   return (
     <section className="animate-fadeIn space-y-6">
       {/* Header de la sección */}

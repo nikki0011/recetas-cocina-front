@@ -1,14 +1,7 @@
 import { createContext, useContext } from "react";
-import type { Receta } from "../interfaces/recetas";
-
 export interface AppContextType {
-  // usuarioLogueado: boolean;
-  // setUsuarioLogueado: React.Dispatch<React.SetStateAction<boolean>>;
-  recetas: Receta[];
-  // crearServicio: (nuevoServicio: ServicioFormData) => void;
-  // borrarServicio: (idServicio: string) => void;
-  // editarServicio: (idServicio: string, servicioEditar: ServicioFormData) => void;
-  // buscarServicio: (idServicio: string) => Servicio | undefined;
+  usuarioLogueado: boolean;
+  setUsuarioLogueado: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);
