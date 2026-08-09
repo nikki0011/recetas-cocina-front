@@ -13,11 +13,14 @@ const Inicio = () => {
           </p>
         </div>
 
-        <div className="text-xl text-white-500 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800 self-start md:self-center ms-90 mt-20">
+        <div className="text-xl text-white-500 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800 self-start md:self-center ms-94 mt-20">
           Recetas Disponibles
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <CardReceta />
+        <CardReceta />
+        <CardReceta />
         <CardReceta />
       </div>
     </section>

@@ -5,7 +5,7 @@ import Inicio from "./components/pages/Inicio"
 function App() {
   return (
     <>
-    <div className="min-h-screen bg-orange-200  text-zinc-100 flex flex-col">
+    <div className="min-h-screen bg-orange-100  text-zinc-100 flex flex-col">
       <Menu />
       <main className="container mx-auto grow">
         <Inicio/>
