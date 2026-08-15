@@ -4,6 +4,7 @@ import Inicio from "./components/pages/Inicio";
 import Login from "./components/pages/Login";
 import Error404 from "./components/pages/Error404";
 import Administrador from "./components/pages/Administrador";
+import FormularioReceta from "./components/pages/FormularioReceta";
 import DetalleReceta from "./components/pages/DetalleReceta";
 import { BrowserRouter, Routes, Route } from "react-router";
 import ProtectorRutas from "./components/routes/ProtectorRutas";
@@ -36,9 +37,25 @@ function App() {
             <Routes>
               <Route path="/" element={<Inicio></Inicio>} />
               <Route path="/login" element={<Login></Login>} />
-              <Route path="/servicio/:id" element={<DetalleReceta />} />
+              <Route path="/receta/:id" element={<DetalleReceta />} />
               <Route path="/administrador" element={<ProtectorRutas />}>
                 <Route index element={<Administrador />} />
+                <Route
+                  path="crear"
+                  element={
+                    <FormularioReceta
+                      titulo={"Crear Receta"}
+                    ></FormularioReceta>
+                  }
+                />
+                <Route
+                  path="editar/:id"
+                  element={
+                    <FormularioReceta
+                      titulo={"Editar Receta"}
+                    ></FormularioReceta>
+                  }
+                />
               </Route>
               <Route path="*" element={<Error404></Error404>} />
             </Routes>
