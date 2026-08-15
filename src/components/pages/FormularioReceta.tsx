@@ -3,30 +3,33 @@ import type { RecetaFormData } from "../../interfaces/recetas";
 import Swal from "sweetalert2";
 import { useNavigate, useParams } from "react-router";
 import { useEffect } from "react";
-import { buscarRecetaApi, crearRecetaApi, editarRecetaApi } from "../../helpers/queries";
-
+import {
+  buscarRecetaApi,
+  crearRecetaApi,
+  editarRecetaApi,
+} from "../../helpers/queries";
 
 interface FormularioRecetaProps {
   titulo: string;
 }
 
 const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
-    const {
+  const {
     register,
     handleSubmit,
     formState: { errors },
     setValue,
   } = useForm<RecetaFormData>();
-  
+
   // traer el id de la ruta
   const { id } = useParams<{ id: string }>();
   const navegacion = useNavigate();
 
-   useEffect(() => {
+  useEffect(() => {
     obtenerReceta();
   }, []);
 
-   const obtenerReceta = async () => {
+  const obtenerReceta = async () => {
     if (titulo.includes("Editar") && id && buscarRecetaApi) {
       const respuesta = await buscarRecetaApi(id);
       if (respuesta && respuesta.status === 200) {
