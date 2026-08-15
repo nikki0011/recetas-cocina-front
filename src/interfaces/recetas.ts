@@ -1,6 +1,6 @@
 export interface Receta {
   _id: string;
-  nombreReceta: string;
+  nombre: string;
   imagen: string;
   categoria: string;
   descripcion: string;

@@ -1,17 +1,53 @@
+import { useForm, type SubmitHandler } from "react-hook-form";
+import type { RecetaFormData } from "../../interfaces/recetas";
+import Swal from "sweetalert2";
+import { useNavigate, useParams } from "react-router";
+import { useEffect } from "react";
+import { buscarRecetaApi, crearRecetaApi, editarRecetaApi } from "../../helpers/queries";
 
 
-const FormularioReceta = () => {
+interface FormularioRecetaProps {
+  titulo: string;
+}
+
+const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
+    const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+  } = useForm<RecetaFormData>();
   
-    
-  }, [];
+  // traer el id de la ruta
+  const { id } = useParams<{ id: string }>();
+  const navegacion = useNavigate();
 
-  const onSubmit: SubmitHandler<ServicioFormData> = (data, e) => {
+   useEffect(() => {
+    obtenerReceta();
+  }, []);
+
+   const obtenerReceta = async () => {
+    if (titulo.includes("Editar") && id && buscarRecetaApi) {
+      const respuesta = await buscarRecetaApi(id);
+      if (respuesta && respuesta.status === 200) {
+        const recetaBuscada = await respuesta.json();
+        if (recetaBuscada) {
+          setValue("nombre", recetaBuscada.nombreReceta);
+          setValue("categoria", recetaBuscada.categoria);
+          setValue("descripcion", recetaBuscada.descripcion);
+          setValue("imagen", recetaBuscada.imagen);
+        }
+      }
+    }
+  };
+
+  const onSubmit: SubmitHandler<RecetaFormData> = (data, e) => {
     console.log(data);
-    if (titulo.includes("Crear") && crearServicio) {
-      crearServicio(data);
+    if (titulo.includes("Crear") && crearRecetaApi) {
+      crearRecetaApi(data);
       Swal.fire({
-        title: "Servicio creado",
-        text: `El servicio '${data.nombreServicio}' fue creado correctamente`,
+        title: "Receta creada",
+        text: `La Receta '${data.nombre}' fue creada correctamente`,
         icon: "success",
         background: "#18181b",
         color: "#f4f4f5",
@@ -21,10 +57,10 @@ const FormularioReceta = () => {
         (e.target as HTMLFormElement).reset();
       }
     } else if (id) {
-      editarServicio(id, data);
+      editarRecetaApi(id, data);
       Swal.fire({
-        title: "Servicio editado",
-        text: `El servicio '${data.nombreServicio}' fue editado correctamente`,
+        title: "Receta editada",
+        text: `Ls receta '${data.nombre}' fue editada correctamente`,
         icon: "success",
         background: "#18181b",
         color: "#f4f4f5",
@@ -53,40 +89,20 @@ const FormularioReceta = () => {
             {/* Nombre del Servicio */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Nombre del Servicio*
+                Nombre de Receta*
               </label>
               <input
                 type="text"
-                placeholder="Ej: Diseño de sitio web institucional"
-                className={inputClass(!!errors.nombreServicio)}
-                {...register("nombreServicio", {
+                placeholder="Ej: Pollo a la bufanda"
+                className={inputClass(!!errors.nombre)}
+                {...register("nombre", {
                   required: "El nombre es obligatorio",
-                  minLength: { value: 5, message: "Mínimo 5 caracteres" },
+                  minLength: { value: 3, message: "Mínimo 3 caracteres" },
                   maxLength: { value: 100, message: "Máximo 100 caracteres" },
                 })}
               />
               <p className="text-red-500 text-xs mt-1 italic">
-                {errors.nombreServicio?.message}
-              </p>
-            </div>
-
-            {/* Precio */}
-            <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Precio*
-              </label>
-              <input
-                type="number"
-                placeholder="Ej: 50000"
-                className={inputClass(!!errors.precio)}
-                {...register("precio", {
-                  required: "El precio es obligatorio",
-                  min: { value: 50, message: "Mínimo $50" },
-                  valueAsNumber: true,
-                })}
-              />
-              <p className="text-red-500 text-xs mt-1 italic">
-                {errors.precio?.message}
+                {errors.nombre?.message}
               </p>
             </div>
 
@@ -105,13 +121,16 @@ const FormularioReceta = () => {
                   Seleccione una opción
                 </option>
                 <option value="Desarrollo Web" className="bg-zinc-900">
-                  Desarrollo Web
+                  desayuno
                 </option>
                 <option value="Backend & API" className="bg-zinc-900">
-                  Backend & API
+                  almuerzo
                 </option>
                 <option value="Consultoría" className="bg-zinc-900">
-                  Consultoría
+                  merienda
+                </option>
+                <option value="Consultoría" className="bg-zinc-900">
+                  cena
                 </option>
               </select>
               <p className="text-red-500 text-xs mt-1 italic">
@@ -126,7 +145,7 @@ const FormularioReceta = () => {
               </label>
               <input
                 type="text"
-                placeholder="https://ejemplo.com/imagen.jpg"
+                placeholder="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2cxLkIYNaqbuh6_aWnBdLka8vG18uQqdLAmtxqyXUZ9oB7hhk3sJG4HeN&s=10.jpg"
                 className={inputClass(!!errors.imagen)}
                 {...register("imagen", {
                   required: "La URL es obligatoria",
@@ -149,12 +168,12 @@ const FormularioReceta = () => {
               </label>
               <textarea
                 rows={4}
-                placeholder="Describa el servicio detalladamente..."
+                placeholder="Describa la receta detalladamente..."
                 className={inputClass(!!errors.descripcion)}
                 {...register("descripcion", {
                   required: "La descripción es obligatoria",
-                  minLength: { value: 10, message: "Mínimo 10 caracteres" },
-                  maxLength: { value: 500, message: "Máximo 500 caracteres" },
+                  minLength: { value: 5, message: "Mínimo 5 caracteres" },
+                  maxLength: { value: 250, message: "Máximo 250 caracteres" },
                 })}
               />
               <p className="text-red-500 text-xs mt-1 italic">
@@ -168,7 +187,7 @@ const FormularioReceta = () => {
               type="submit"
               className="w-full md:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-all active:scale-95 shadow-lg shadow-blue-900/20"
             >
-              Guardar Servicio
+              Guardar receta
             </button>
           </div>
         </form>
@@ -177,4 +196,4 @@ const FormularioReceta = () => {
   );
 };
 
-export default FormularioServicio;
+export default FormularioReceta;
