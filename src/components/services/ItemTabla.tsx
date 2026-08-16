@@ -1,6 +1,17 @@
+import { Link } from "react-router";
+import type { Receta  } from "../../interfaces/recetas";
+import Swal from "sweetalert2";
+import { LuTrash2, LuPencil } from "react-icons/lu";
 
 
-const ItemTabla = () => {
+interface ItemTablaProps {
+  receta: Receta;
+  fila: number;
+ setRecetas : React.Dispatch<React.SetStateAction<Receta[]>>
+}
+
+
+const ItemTabla = ({ receta, fila, setRecetas }: ItemTablaProps) => {
   return (
     <tr className="border-b border-zinc-800 hover:bg-zinc-900/50 transition-colors">
       <td className="px-6 py-4 whitespace-nowrap text-sm text-zinc-500 font-mono">
