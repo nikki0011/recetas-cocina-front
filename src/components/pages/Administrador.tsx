@@ -1,7 +1,31 @@
-
+import { Link } from "react-router";
 import ItemTabla from "../services/ItemTabla";
+import { LuCirclePlus } from "react-icons/lu";
+import { useState, useEffect } from "react";
+import Swal from "sweetalert2";
+import type { Receta } from "../../interfaces/recetas";
+import { listarRecetasApi } from "../../helpers/queries";
 
 const Administrador = () => {
+  const [recetas, setRecetas] = useState<Receta[]>([])
+
+    useEffect(()=>{
+    cargarRecetas()
+  }, [])
+
+    const cargarRecetas= async()=>{
+      const respuestaReceta =  await listarRecetasApi()
+      if(respuestaReceta && respuestaReceta.status === 200){
+        const data = await respuestaReceta.json()
+        setRecetas(data)
+      }else{
+         Swal.fire({
+               title: "Ocurrio un error",
+               text: `No se pueden mostrar las recetas en este momento`,
+               icon: "success"
+             });
+      }
+    }
 
   return (
     <section className="animate-fadeIn space-y-6">
@@ -15,13 +39,13 @@ const Administrador = () => {
             Gestiona el catálogo de recetas disponibles.
           </p>
         </div>
-        <a
+        <Link
+          to={"/administrador/crear"}
           className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20 active:scale-95 flex items-center gap-2"
-          
         >
-          <i className="bi bi-plus-lg"></i>
+          <LuCirclePlus />
           Crear Receta
-        </a>
+        </Link>
       </div>
 
       {/* Contenedor de la Tabla con Scroll Horizontal para móviles */}
@@ -33,10 +57,7 @@ const Administrador = () => {
                 #
               </th>
               <th className="px-6 py-4 text-xs uppercase tracking-wider text-zinc-500 font-bold">
-                Receta
-              </th>
-              <th className="px-6 py-4 text-xs uppercase tracking-wider text-zinc-500 font-bold">
-                Precio
+                receta
               </th>
               <th className="px-6 py-4 text-xs uppercase tracking-wider text-zinc-500 font-bold text-center">
                 Acciones
@@ -44,7 +65,25 @@ const Administrador = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-800/50">
-            <ItemTabla />
+            {recetas.length > 0 ? (
+              recetas.map((receta, indice) => (
+                <ItemTabla
+                  key={receta._id}
+                  receta={receta}
+                  fila={indice + 1}
+                  setRecetas={setRecetas}
+                />
+              ))
+            ) : (
+              <tr>
+                <td
+                  colSpan={4}
+                  className="px-6 py-12 text-center text-zinc-500 italic"
+                >
+                  No hay recetas registradas para administrar.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
