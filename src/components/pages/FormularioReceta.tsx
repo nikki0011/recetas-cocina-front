@@ -44,10 +44,10 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
     }
   };
 
-  const onSubmit: SubmitHandler<RecetaFormData> = (data, e) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<RecetaFormData> = async (data, e) => {
     if (titulo.includes("Crear") && crearRecetaApi) {
-      crearRecetaApi(data);
+  const respuesta = await crearRecetaApi(data);
+      if (respuesta && respuesta.status === 201) {
       Swal.fire({
         title: "Receta creada",
         text: `La Receta '${data.nombre}' fue creada correctamente`,
@@ -56,11 +56,23 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
         color: "#f4f4f5",
         confirmButtonColor: "#3b82f6",
       });
+      } else {
+        // aqui puedo verificar si el status es 400, si lo es puedo usar los mensajes enviados con errores de validacion
+        Swal.fire({
+          title: "Ocurrio un error",
+          text: `La receta '${data.nombre}' no pudo ser creado`,
+          icon: "success",
+          background: "#18181b",
+          color: "#f4f4f5",
+          confirmButtonColor: "#3b82f6",
+        });
+      }
       if (e) {
         (e.target as HTMLFormElement).reset();
       }
     } else if (id) {
-      editarRecetaApi(id, data);
+      const respuesta = await editarRecetaApi(id, data);
+      if (respuesta && respuesta.status === 200) {
       Swal.fire({
         title: "Receta editada",
         text: `Ls receta '${data.nombre}' fue editada correctamente`,
@@ -70,7 +82,17 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
         confirmButtonColor: "#3b82f6",
       });
       navegacion("/administrador");
+      }else{
+         Swal.fire({
+          title: "Ocurrio un error",
+          text: `El servicio '${data.nombre}' no pudo ser editado`,
+          icon: "error",
+          background: "#18181b",
+          color: "#f4f4f5",
+          confirmButtonColor: "#3b82f6",
+        });
     }
+  }
   };
 
   // Clase utilitaria para inputs
@@ -89,7 +111,7 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Nombre del Servicio */}
+            {/* Nombre de la receta */}
             <div className="md:col-span-2">
               <label className="block text-sm font-medium text-zinc-300 mb-2">
                 Nombre de Receta*
