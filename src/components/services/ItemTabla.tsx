@@ -30,7 +30,7 @@ const ItemTabla = ({ receta, fila, setRecetas }: ItemTablaProps) => {
         const respuesta = await borrarRecetaApi(receta._id);
         if (respuesta && respuesta.status === 200) {
           //actualizar la tabla de servicios
-          setRecetas((preServicios)=> preServicios.filter((item)=> item._id !== receta._id))
+          setRecetas((preRecetas)=> preRecetas.filter((item)=> item._id !== receta._id))
           Swal.fire({
             title: "Eliminado",
             text: `El servicio fue eliminado correctamente`,
@@ -59,9 +59,6 @@ const ItemTabla = ({ receta, fila, setRecetas }: ItemTablaProps) => {
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-zinc-200">
         {receta.nombre}
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-zinc-400 font-mono">
-        $50
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
         <div className="flex gap-3">
