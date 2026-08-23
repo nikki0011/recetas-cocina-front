@@ -9,6 +9,7 @@ export interface Receta {
   nombre: string;
   imagen: string;
   categoria: Categoria;
+  ingredientes:String,
   descripcion: string;
 }
 

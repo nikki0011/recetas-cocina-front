@@ -35,10 +35,11 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
       if (respuesta && respuesta.status === 200) {
         const recetaBuscada = await respuesta.json();
         if (recetaBuscada) {
-          setValue("nombre", recetaBuscada.nombreReceta);
+          setValue("nombre", recetaBuscada.nombre);
           setValue("categoria", recetaBuscada.categoria);
           setValue("descripcion", recetaBuscada.descripcion);
           setValue("imagen", recetaBuscada.imagen);
+          setValue("ingredientes", recetaBuscada.ingredientes);
         }
       }
     }
@@ -183,6 +184,24 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
               />
               <p className="text-red-500 text-xs mt-1 italic">
                 {errors.imagen?.message}
+              </p>
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-zinc-300 mb-2">
+                Ingredientes*
+              </label>
+              <textarea
+                rows={4}
+                placeholder="Enumere los ingredientes detalladamente..."
+                className={inputClass(!!errors.ingredientes)}
+                {...register("ingredientes", {
+                  required: "Los ingredientes son obligatorios",
+                  minLength: { value: 5, message: "Mínimo 5 caracteres" },
+                  maxLength: { value: 100, message: "Máximo 100 caracteres" },
+                })}
+              />
+              <p className="text-red-500 text-xs mt-1 italic">
+                {errors.ingredientes?.message}
               </p>
             </div>
 

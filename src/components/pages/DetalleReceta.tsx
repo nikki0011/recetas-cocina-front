@@ -53,6 +53,10 @@ const DetalleReceta = () => {
         <span className="font-semibold">Descripción:</span>{" "}
         {receta.descripcion}
       </p>
+      <p className="mb-4">
+        <span className="font-semibold">Ingredientes:</span>{" "}
+        {receta.ingredientes}
+      </p>
       <Link
         to="/"
         className="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded"
