@@ -37,7 +37,7 @@ const DetalleReceta = () => {
   }
 
   return (
-    <div className="max-w-xl mx-auto bg-zinc-900 rounded-lg shadow-lg p-8 mt-8">
+    <div className="max-w-xl mx-auto bg-orange-900 rounded-lg shadow-lg p-8 mt-8">
       <h2 className="text-3xl font-bold mb-4 text-center">
         {receta.nombre}
       </h2>
@@ -47,7 +47,7 @@ const DetalleReceta = () => {
         className="w-full h-64 object-cover rounded mb-4 border border-zinc-700"
       />
       <p className="text-lg mb-2">
-        <span className="font-semibold">Categoría:</span> {receta.categoria}
+        <span className="font-semibold">Categoría:</span> {receta.categoria.nombre}
       </p>
       <p className="mb-4">
         <span className="font-semibold">Descripción:</span>{" "}

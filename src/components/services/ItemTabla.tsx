@@ -54,14 +54,14 @@ const ItemTabla = ({ receta, fila, setRecetas }: ItemTablaProps) => {
   };
   return (
     <tr className="border-b border-zinc-800 hover:bg-zinc-900/50 transition-colors">
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-zinc-500 font-mono">
+      <td className="px-6 py-4 whitespace-nowrap text-sm font-mono">
         {fila}
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-zinc-200">
         {receta.nombre}
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-        <div className="flex gap-3">
+        <div className="flex gap-3 justify-center-safe">
           <Link
             to={`/administrador/editar/${receta._id}`}
             className="text-amber-500 hover:text-amber-400 transition-colors flex items-center gap-1"

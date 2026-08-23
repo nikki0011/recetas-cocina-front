@@ -1,6 +1,7 @@
 import type { Receta } from "../interfaces/recetas";
 
 const urlRecetas = import.meta.env.VITE_RECETA
+// const urlCategoria = import.meta.env.VITE_CATEGORIA
 
 export const listarRecetasApi = async ():Promise<Response> =>{
     try{
@@ -66,3 +67,14 @@ export const borrarRecetaApi = async (id:string):Promise<Response> =>{
         throw error
     }
 };
+
+// export const listarCategorias =  async ()=>{
+//     try{
+//         const respuesta = await fetch(urlCategoria) 
+//         const categorias = await respuesta.json()
+//         return categorias
+//     }catch(error){
+//         console.error(error)
+//         throw error
+//     }
+// }

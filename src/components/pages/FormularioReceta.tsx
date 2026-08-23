@@ -103,8 +103,8 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
   `;
 
   return (
-    <section className="max-w-4xl mx-auto animate-fadeIn">
-      <div className="bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 shadow-xl">
+    <section className="max-w-4xl mx-auto animate-fadeIn my-5">
+      <div className="bg-orange-900 p-8 rounded-2xl border border-zinc-800 shadow-xl">
         <h1 className="text-3xl font-bold text-white mb-8 border-b border-zinc-800 pb-4">
           {titulo}
         </h1>
@@ -145,16 +145,16 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
                 <option value="" className="bg-zinc-900">
                   Seleccione una opción
                 </option>
-                <option value="Desarrollo Web" className="bg-zinc-900">
+                <option value="desayuno" className="bg-zinc-900">
                   desayuno
                 </option>
-                <option value="Backend & API" className="bg-zinc-900">
+                <option value="almuerzo" className="bg-zinc-900">
                   almuerzo
                 </option>
-                <option value="Consultoría" className="bg-zinc-900">
+                <option value="merienda" className="bg-zinc-900">
                   merienda
                 </option>
-                <option value="Consultoría" className="bg-zinc-900">
+                <option value="cena" className="bg-zinc-900">
                   cena
                 </option>
               </select>
@@ -210,7 +210,7 @@ const FormularioReceta = ({ titulo }: FormularioRecetaProps) => {
           <div className="pt-4">
             <button
               type="submit"
-              className="w-full md:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-all active:scale-95 shadow-lg shadow-blue-900/20"
+              className="w-full md:w-auto px-8 py-3 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-lg transition-all active:scale-95 shadow-lg shadow-blue-900/20"
             >
               Guardar receta
             </button>

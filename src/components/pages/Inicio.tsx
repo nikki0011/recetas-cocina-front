@@ -50,11 +50,12 @@ const Inicio = () => {
           {recetas.map((receta) => (
             <CardReceta key={receta._id} receta={receta} />
           ))}
+    
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-20 bg-zinc-900/50 rounded-xl border border-dashed border-zinc-800">
-          <i className="bi bi-search text-4xl text-zinc-700 mb-4"></i>
-          <p className="text-zinc-500">
+        <div className="flex flex-col items-center justify-center py-20 bg-orange-900/50 rounded-xl border border-dashed border-zinc-800">
+          <i className="bi bi-search text-4xl text-orange-700 mb-4"></i>
+          <p className="text-black">
             No se encontraron recetas disponibles.
           </p>
         </div>

@@ -17,7 +17,7 @@ const CardReceta = ({ receta }: CardRecetaProps) => {
         />
         <div className="absolute top-2 right-2">
           <span className="bg-zinc-950/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded border border-zinc-700 uppercase tracking-wider">
-            {receta.categoria}
+            {receta.categoria.nombre}
           </span>
         </div>
       </div>
